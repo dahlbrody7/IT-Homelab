@@ -11,7 +11,7 @@ A personal cybersecurity home lab built in VMware Workstation on a custom-built 
 ![Lab Architecture](lab-network-topology.png)
 
 ## Projects and Accomplishments
-* Designed and deployed segmented network infrastructure with pfSense, including firewall rules, DHCP and DNS configuartion, DMZ isolation, and inter-segment traffic control
+* Designed and deployed segmented network infrastructure with pfSense, including firewall rules, DHCP and DNS configuration, DMZ isolation, and inter-segment traffic control
 * Configured Wazuh SIEM with endpoint agents and correlation rules for centralized detection and alerting
 * Deployed Snort IDS and integrated alerts into Wazuh via syslog
 * Simulated attack chains with Kali Linux including directory traversal, SSH brute force, and Active Directory credential harvesting, using tools like Hydra, nmap, curl, and Mimikatz
