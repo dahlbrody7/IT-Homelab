@@ -17,7 +17,6 @@ A personal cybersecurity home lab built in VMware Workstation on a custom-built 
 * Simulated attack chains with Kali Linux including directory traversal, SSH brute force, and Active Directory credential harvesting, using tools like Hydra, nmap, curl, and Mimikatz
 * Documented attack simulations as formal incident reports with detection analysis, impact assessment, and recommendations
 * Maintained session logs throughout documenting configuration, troubleshooting, and what I learned
-* 
 
 ## Next
 * AWS cloud security lab
