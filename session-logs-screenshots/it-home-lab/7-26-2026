@@ -1,0 +1,43 @@
+7/26/2026
+
+Migrated DNS resolution to AD domain controller and resolved DHCP issues
+
+What I did:
+-Set up DNS Server role on DC01:
+Confirmed DNS Server role was already installed (added automatically during AD DS promotion)
+Located forward lookup zone lab.local, created automatically by AD
+Created records for non domain-joined devices:
+kali.lab.local (Kali Linux)
+siemmgr.lab.local (Wazuh Manager)
+webserver.lab.local (nginx)
+
+-Pointed pfSense DHCP at DC01 for DNS:
+Changed DNS Servers field to DC01's IP instead of pfSense's own in pfSense settings
+Rebooted Kali for testing, expected it to pick up the new DNS server automatically, it did not, instead returned with an error
+
+-Troubleshoot DNS issues:
+Checked pfSense settings:
+Noticed domain was set to home.arpa instead of lab.local, changed it and tried again, still did not work
+Forced nslookup to use DC01 address in a query:
+nslookup kali.lab.local 192.168.10.10
+This worked, verified actual DNS server was working
+Decided to see if VM was reaching pfSense at all
+
+-Diagnosed why clients weren't picking up the new DNS server:
+Checked assigned addresses in DHCP settings in pfsense, noticed the address currently reserved for Kali did not match address shown when using ip a
+Remembered I manually disabled DHCP on all VMs because when configuring the lab it was causing conflicts and instead opted to use static IP addresses
+Because DHCP was disabled, Kali did not communicate with pfSense's DHCP server at all, meaning no DNS server was assigned
+Decided to re-enable DHCP on Kali to test, and use a fixed IP address based on MAC address
+Verified this worked by rebooting Kali and checking assigned addresses in pfSense
+Address was assigned correctly, tested fix:
+nslookup kali.lab.local
+Returned with correct IP address, fix worked
+Re-enabled DHCP on other VMs and set fixed, MAC address specific IP addresses
+Worked for all devices
+
+What I learned:
+-Learned how to set up and configure DNS server on AD domain controller
+-Routers hand out DNS settings through DHCP, so when DHCP was disabled on all devices, they had no way to recieve the DNS server I configured
+-Active Directory requires DNS to function correctly
+-MAC-based DHCP reservations give out a static IP while keeping the device as an active DHCP client, which means it can still recieve DNS updates
+-DHCP domain name and DNS server option are separate and obth need to be correct for internal name resolution to route properly
