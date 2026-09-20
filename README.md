@@ -1,4 +1,4 @@
-# Cybersecurity Home Lab
+# Infrastructure/Cybersecurity Home Lab
 A personal cybersecurity home lab built in VMware Workstation on a custom-built desktop. Designed to simulate a segmented enterprise network and to learn and practice real IT and security operations including network configuration, system administration, Active Directory management, DHCP/DNS configuration, attack simulations, SIEM, and incident response. All attacks were conducted in an isolated lab environment and documented as formal incident reports. Also includes session logs and screenshots.
 
 ## Environment
