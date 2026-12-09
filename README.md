@@ -18,8 +18,8 @@ A personal cybersecurity home lab built in VMware Workstation on a custom-built 
 * Documented attack simulations as formal incident reports with detection analysis, impact assessment, and recommendations
 * Maintained session logs throughout documenting configuration, troubleshooting, and what I learned
 
-## Next
-* AWS cloud security lab
+## Current Focus
+* Learning Azure in cloud lab
 
 ## Certifications
 * CompTIA Network+ (N10-009)
