@@ -1,0 +1,26 @@
+12/9/2026
+
+Built my first Azure lab (VNet + Linux VM) and troubleshot SSH access
+
+What I did:
+-Set up the Azure lab environment:
+Created a resource group to hold everything for the lab
+Created a virtual network (VNet) with a subnet
+Deployed an Ubuntu Server 24.04 LTS VM in that subnet with a public IP
+Used SSH key authentication instead of a password
+
+-Troubleshot SSH connection timeouts:
+SSH from my PC hung until it timed out
+Suspected eduroam blocks outbound port 22 (not confirmed)
+eduroam is just a RADIUS authentication server so it would be the actual network that blocks it
+However, likely not blocked
+Changed the NSG rule from Any to My IP address, connected, but did not work when switched back to my IP address
+Found my public IP changes often on the campus network, so a single-IP rule would not work
+Allowed my network's /24 range instead, which worked from my own terminal
+
+What I learned:
+-An NSG is a firewall rule list for a subnet or VM, and the Source field controls who can reach a port
+-An SSH timeout means traffic is not reaching the VM (network or NSG), not that the key is wrong
+-Campus and hotspot networks share changing public IPs, so allowing a /24 range works, but probably not ideal in a real-world environment
+-To SSH in, you need both the private key and a connection from an allowed address
+-A resource group is a folder for a lab, and deleting it removes everything inside
